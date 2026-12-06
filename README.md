@@ -1,14 +1,14 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# Waste Site and Cemetery Survey Data (2017-2018) <a href="https://openwashdata.org"><img src="man/figures/logo.png" align="right" width="120" alt="openwashdata" /></a>
+# Waste Site and Cemetery Survey Data (2018-2021) <a href="https://openwashdata.org"><img src="man/figures/logo.png" align="right" width="120" alt="openwashdata" /></a>
 
 <!-- badges: start -->
 
 [![License: CC BY
 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-[![DOI](https://zenodo.org/badge/1048303944.svg)](https://doi.org/10.5281/zenodo.17464896)
+[![DOI](https://zenodo.org/badge/1048303944.svg)](https://zenodo.org/badge/latestdoi/1048303944)
 
 <!-- badges: end -->
 
@@ -27,6 +27,12 @@ pollution, sources of waste, and the population served by municipal
 facilities. Additional entries document the types of operations at
 municipal, commercial, industrial, and sludge waste sites, along with
 practices related to drinking water and waste water treatment.
+
+Records were submitted between June 2018 and February 2021. Most sites
+are household rubbish pits. To protect household locations, the
+coordinates of all sites are rounded to two decimal places (about one
+kilometre). The raw file in this repository holds the rounded
+coordinates too.
 
 This dataset supports evidence-based decision-making in waste
 management, environmental monitoring, and public health interventions.
@@ -111,7 +117,7 @@ wastedata |>
   gt::as_raw_html()
 ```
 
-<div id="fdpcglrkxb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="eygdyfohen" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
   &#10;  <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 16px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" bgcolor="#FFFFFF">
   <thead style="border-style: none;">
     <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -235,8 +241,7 @@ wastedata |>
 <td headers="waste_water_sludge_local" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">NA</td>
 <td headers="waste_water_category" class="gt_row gt_left" style="border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; text-align: left;" valign="middle" align="left">NA</td></tr>
   </tbody>
-  &#10;  
-</table>
+  &#10;</table>
 </div>
 
 For an overview of the variable names, see the following table.
@@ -284,7 +289,8 @@ character
 
 <td style="text-align:left;">
 
-Date when the record was submitted
+Date when the record was submitted (day/month/year) between June 2018
+and February 2021
 </td>
 
 </tr>
@@ -303,7 +309,8 @@ numeric
 
 <td style="text-align:left;">
 
-Latitude coordinates of the waste site
+Latitude of the waste site in decimal degrees rounded to two decimal
+places (about one kilometre) to protect household locations
 </td>
 
 </tr>
@@ -322,7 +329,8 @@ numeric
 
 <td style="text-align:left;">
 
-Longitude coordinates of the waste site
+Longitude of the waste site in decimal degrees rounded to two decimal
+places (about one kilometre) to protect household locations
 </td>
 
 </tr>
@@ -856,9 +864,9 @@ df_clean <- wastedata %>%
       tolower(waste_category) %in% c("not known", "unknown") ~ "Unknown",
       TRUE ~ waste_category
     )
-  ) %>%
-  # Ensure no duplicate site entries per category/state combination
-  distinct(submitted_on, latitude, longitude, waste_category_clean, waste_state_grouped)
+  )
+# Every row is one site. Rows are not reduced to distinct coordinates, because
+# the rounded coordinates are shared by several sites.
 
 # Step 2: Aggregate counts for each category-state combination
 waste_counts <- df_clean %>%
@@ -878,7 +886,7 @@ ggplot(waste_counts, aes(x = waste_category_clean, y = count, fill = waste_state
   theme(axis.text.x = element_text(angle = 45, hjust = 1))  # Rotate x-axis labels for readability
 ```
 
-<img src="man/figures/README-unnamed-chunk-7-1.png" width="100%" style="display: block; margin: auto;" />
+<img src="man/figures/README-unnamed-chunk-7-1.png" alt="" width="100%" style="display: block; margin: auto;" />
 
 ``` r
 
@@ -913,12 +921,12 @@ ggplot(status_data, aes(x = "", y = count, fill = waste_active)) +
             position = position_stack(vjust = 0.5))
 ```
 
-<img src="man/figures/README-unnamed-chunk-7-2.png" width="100%" style="display: block; margin: auto;" />
+<img src="man/figures/README-unnamed-chunk-7-2.png" alt="" width="100%" style="display: block; margin: auto;" />
 
 ## License
 
 Data are available as
-[CC-BY](https://github.com/openwashdata/%7B%7B%7Bpackagename%7D%7D%7D/blob/main/LICENSE.md).
+[CC-BY](https://github.com/openwashdata/wastedata/blob/main/LICENSE.md).
 
 ## Citation
 
@@ -930,17 +938,16 @@ Please cite this package using:
 citation("wastedata")
 #> To cite package 'wastedata' in publications use:
 #> 
-#>   Mhango E (2025). _wastedata: Waste Site Survey Data (2017 - 2018)_. R
-#>   package version 0.0.0.9000,
-#>   <https://github.com/openwashdata/wastedata>.
+#>   Mhango E (2026). _wastedata: Waste Site Survey Data (2018 - 2021)_. R
+#>   package version 1.0.1, <https://github.com/openwashdata/wastedata>.
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
 #>   @Manual{,
-#>     title = {wastedata: Waste Site Survey Data (2017 - 2018)},
+#>     title = {wastedata: Waste Site Survey Data (2018 - 2021)},
 #>     author = {Emmanuel Mhango},
-#>     year = {2025},
-#>     note = {R package version 0.0.0.9000},
+#>     year = {2026},
+#>     note = {R package version 1.0.1},
 #>     url = {https://github.com/openwashdata/wastedata},
 #>   }
 ```
