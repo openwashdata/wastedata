@@ -3,14 +3,15 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "Waste Site Survey Data (2017 - 2018)",
+  "name": "Waste Site Survey Data (2018 - 2021)",
   "alternateName": "wastedata",
-  "description": "This dataset contains survey records on cemeteries, burial grounds, and waste disposal sites in Malawi. The information was gathered through field enumerators using the mWater platform as part of a mapping initiative. Each record captures details such as the location of the site, its operational status, management arrangements, and opening or closing history. The dataset also includes data on the type and state of waste present, evidence of pollution, the sources of waste, and the population served by municipal facilities. In addition, it documents the types of operations at municipal, commercial, industrial, and sludge waste sites, as well as practices related to drinking water and waste water treatment.",
-  "version": "0.0.0.9000",
+  "description": "This dataset contains survey records on cemeteries, burial grounds, and waste disposal sites in Malawi. The information was gathered through field enumerators using the mWater platform as part of a mapping initiative, with records submitted between June 2018 and February 2021. Each record captures details such as the location of the site, its operational status, management arrangements, and opening or closing history. The dataset also includes data on the type and state of waste present, evidence of pollution, the sources of waste, and the population served by municipal facilities. In addition, it documents the types of operations at municipal, commercial, industrial, and sludge waste sites, as well as practices related to drinking water and waste water treatment. Coordinates are rounded to two decimal places (about one kilometre) to protect household locations.",
+  "version": "1.0.1",
   "url": "https://github.com/openwashdata/wastedata",
-  "datePublished": "2025-09-01",
+  "datePublished": "2026-12-09",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "isAccessibleForFree": true,
+  "keywords": ["solid waste", "waste disposal sites", "household waste", "cemeteries", "waste water", "Malawi"],
   "creator": [
     {
       "@type": "Person",
@@ -31,28 +32,48 @@
   "publisher": {
     "@type": "Organization",
     "name": "openwashdata",
-    "url": "https://openwashdata.org"
+    "url": "https://openwashdata.org",
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "Global Health Engineering",
+      "url": "https://ghe.ethz.ch/",
+      "parentOrganization": {
+        "@type": "Organization",
+        "@id": "https://ror.org/03zqk4w67",
+        "name": "Institute of Design, Materials and Fabrication",
+        "parentOrganization": {
+          "@type": "Organization",
+          "@id": "https://ror.org/05a28rw58",
+          "name": "ETH Zurich"
+        }
+      }
+    }
   },
   "includedInDataCatalog": {
     "@type": "DataCatalog",
     "name": "openwashdata",
     "url": "https://openwashdata.org/pages/gallery/data/"
   },
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Malawi"
+  },
+  "temporalCoverage": "2018-06-19/2021-02-04",
   "variableMeasured": [
     {
       "@type": "PropertyValue",
       "name": "submitted_on",
-      "description": "Date when the record was submitted"
+      "description": "Date when the record was submitted (day/month/year) between June 2018 and February 2021"
     },
     {
       "@type": "PropertyValue",
       "name": "latitude",
-      "description": "Latitude coordinates of the waste site"
+      "description": "Latitude of the waste site in decimal degrees rounded to two decimal places (about one kilometre) to protect household locations"
     },
     {
       "@type": "PropertyValue",
       "name": "longitude",
-      "description": "Longitude coordinates of the waste site"
+      "description": "Longitude of the waste site in decimal degrees rounded to two decimal places (about one kilometre) to protect household locations"
     },
     {
       "@type": "PropertyValue",
@@ -190,13 +211,13 @@
       "@type": "DataDownload",
       "name": "wastedata.csv",
       "encodingFormat": "text/csv",
-      "contentUrl": "https://raw.githubusercontent.com/openwashdata/wastedata/main/inst/extdata/wastedata.csv"
+      "contentUrl": "https://raw.githubusercontent.com/openwashdata/wastedata/v1.0.1/inst/extdata/wastedata.csv"
     },
     {
       "@type": "DataDownload",
       "name": "wastedata.xlsx",
       "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "contentUrl": "https://raw.githubusercontent.com/openwashdata/wastedata/main/inst/extdata/wastedata.xlsx"
+      "contentUrl": "https://raw.githubusercontent.com/openwashdata/wastedata/v1.0.1/inst/extdata/wastedata.xlsx"
     }
   ]
 }
@@ -208,7 +229,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">wastedata</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -217,6 +238,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://openwashdata.org" aria-label="openwashdata website">openwashdata.org</a></li>
@@ -246,7 +268,7 @@
           <code><a href="wastedata.html">wastedata</a></code>
 
         </dt>
-        <dd>Waste Site Survey Data - (2017 - 2018)</dd>
+        <dd>Waste Site Survey Data (2018 - 2021)</dd>
       </dl></div>
   </main></div>
 

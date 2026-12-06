@@ -1,4 +1,4 @@
-# Waste Site and Cemetery Survey Data (2017-2018)
+# Waste Site and Cemetery Survey Data (2018-2021)
 
 This dataset contains survey records on cemeteries, burial grounds, and
 waste disposal sites in Malawi. The information was gathered by
@@ -15,6 +15,12 @@ pollution, sources of waste, and the population served by municipal
 facilities. Additional entries document the types of operations at
 municipal, commercial, industrial, and sludge waste sites, along with
 practices related to drinking water and waste water treatment.
+
+Records were submitted between June 2018 and February 2021. Most sites
+are household rubbish pits. To protect household locations, the
+coordinates of all sites are rounded to two decimal places (about one
+kilometre). The raw file in this repository holds the rounded
+coordinates too.
 
 This dataset supports evidence-based decision-making in waste
 management, environmental monitoring, and public health interventions.
@@ -113,9 +119,9 @@ For an overview of the variable names, see the following table.
 
 | variable_name | variable_type | description |
 |:---|:---|:---|
-| submitted_on | character | Date when the record was submitted |
-| latitude | numeric | Latitude coordinates of the waste site |
-| longitude | numeric | Longitude coordinates of the waste site |
+| submitted_on | character | Date when the record was submitted (day/month/year) between June 2018 and February 2021 |
+| latitude | numeric | Latitude of the waste site in decimal degrees rounded to two decimal places (about one kilometre) to protect household locations |
+| longitude | numeric | Longitude of the waste site in decimal degrees rounded to two decimal places (about one kilometre) to protect household locations |
 | waste_active | character | Indicates if the waste disposal site is currently active |
 | type_of_wastesite | character | Type or category of the waste site cemetery municipal commercial industrial sludge |
 | site_open_year | character | Year the site was opened |
@@ -172,9 +178,9 @@ df_clean <- wastedata %>%
       tolower(waste_category) %in% c("not known", "unknown") ~ "Unknown",
       TRUE ~ waste_category
     )
-  ) %>%
-  # Ensure no duplicate site entries per category/state combination
-  distinct(submitted_on, latitude, longitude, waste_category_clean, waste_state_grouped)
+  )
+# Every row is one site. Rows are not reduced to distinct coordinates, because
+# the rounded coordinates are shared by several sites.
 
 # Step 2: Aggregate counts for each category-state combination
 waste_counts <- df_clean %>%
@@ -235,7 +241,7 @@ ggplot(status_data, aes(x = "", y = count, fill = waste_active)) +
 ## License
 
 Data are available as
-[CC-BY](https://github.com/openwashdata/%7B%7B%7Bpackagename%7D%7D%7D/blob/main/LICENSE.md).
+[CC-BY](https://github.com/openwashdata/wastedata/blob/main/LICENSE.md).
 
 ## Citation
 
@@ -248,17 +254,16 @@ Please cite this package using:
 citation("wastedata")
 #> To cite package 'wastedata' in publications use:
 #> 
-#>   Mhango E (2025). _wastedata: Waste Site Survey Data (2017 - 2018)_. R
-#>   package version 0.0.0.9000,
-#>   <https://github.com/openwashdata/wastedata>.
+#>   Mhango E (2026). _wastedata: Waste Site Survey Data (2018 - 2021)_. R
+#>   package version 1.0.1, <https://github.com/openwashdata/wastedata>.
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
 #>   @Manual{,
-#>     title = {wastedata: Waste Site Survey Data (2017 - 2018)},
+#>     title = {wastedata: Waste Site Survey Data (2018 - 2021)},
 #>     author = {Emmanuel Mhango},
-#>     year = {2025},
-#>     note = {R package version 0.0.0.9000},
+#>     year = {2026},
+#>     note = {R package version 1.0.1},
 #>     url = {https://github.com/openwashdata/wastedata},
 #>   }
 ```
@@ -268,5 +273,5 @@ citation("wastedata")
 ## All functions
 
 - [`wastedata`](https://openwashdata.github.io/wastedata/reference/wastedata.md)
-  : Waste Site Survey Data - (2017 - 2018)
+  : Waste Site Survey Data (2018 - 2021)
 

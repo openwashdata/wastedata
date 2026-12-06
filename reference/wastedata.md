@@ -1,4 +1,4 @@
-# Waste Site Survey Data - (2017 - 2018)
+# Waste Site Survey Data (2018 - 2021)
 
 This dataset contains survey records on cemeteries, burial grounds, and
 waste disposal sites in Malawi. The information was gathered by
@@ -6,7 +6,10 @@ enumerators using the mWater application with support from the World
 Food Programme (WFP). The primary purpose of this data collection was to
 map and document waste management sites and burial grounds in order to
 assess service coverage, evaluate environmental risks, and inform
-planning for safe and sustainable waste management.
+planning for safe and sustainable waste management. Records were
+submitted between June 2018 and February 2021. Coordinates are rounded
+to two decimal places (about one kilometre) to protect household
+locations.
 
 ## Usage
 
@@ -20,15 +23,18 @@ A tibble with 3781 rows and 29 variables
 
 - submitted_on:
 
-  Date when the record was submitted
+  Date when the record was submitted (day/month/year) between June 2018
+  and February 2021
 
 - latitude:
 
-  Latitude coordinates of the waste site
+  Latitude of the waste site in decimal degrees rounded to two decimal
+  places (about one kilometre) to protect household locations
 
 - longitude:
 
-  Longitude coordinates of the waste site
+  Longitude of the waste site in decimal degrees rounded to two decimal
+  places (about one kilometre) to protect household locations
 
 - waste_active:
 

@@ -1,0 +1,221 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Waste Site Survey Data (2018 - 2021)",
+  "alternateName": "wastedata",
+  "description": "This dataset contains survey records on cemeteries, burial grounds, and waste disposal sites in Malawi. The information was gathered through field enumerators using the mWater platform as part of a mapping initiative, with records submitted between June 2018 and February 2021. Each record captures details such as the location of the site, its operational status, management arrangements, and opening or closing history. The dataset also includes data on the type and state of waste present, evidence of pollution, the sources of waste, and the population served by municipal facilities. In addition, it documents the types of operations at municipal, commercial, industrial, and sludge waste sites, as well as practices related to drinking water and waste water treatment. Coordinates are rounded to two decimal places (about one kilometre) to protect household locations.",
+  "version": "1.0.1",
+  "url": "https://github.com/openwashdata/wastedata",
+  "datePublished": "2026-12-09",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "keywords": ["solid waste", "waste disposal sites", "household waste", "cemeteries", "waste water", "Malawi"],
+  "creator": [
+    {
+      "@type": "Person",
+      "givenName": "Emmanuel",
+      "familyName": "Mhango",
+      "name": "Emmanuel Mhango",
+      "sameAs": "https://orcid.org/0000-0003-3197-6244"
+    }
+  ],
+  "maintainer": {
+    "@type": "Person",
+    "givenName": "Emmanuel",
+    "familyName": "Mhango",
+    "name": "Emmanuel Mhango",
+    "sameAs": "https://orcid.org/0000-0003-3197-6244",
+    "email": "emmanuellmhango@gmail.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "openwashdata",
+    "url": "https://openwashdata.org",
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "Global Health Engineering",
+      "url": "https://ghe.ethz.ch/",
+      "parentOrganization": {
+        "@type": "Organization",
+        "@id": "https://ror.org/03zqk4w67",
+        "name": "Institute of Design, Materials and Fabrication",
+        "parentOrganization": {
+          "@type": "Organization",
+          "@id": "https://ror.org/05a28rw58",
+          "name": "ETH Zurich"
+        }
+      }
+    }
+  },
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "name": "openwashdata",
+    "url": "https://openwashdata.org/pages/gallery/data/"
+  },
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Malawi"
+  },
+  "temporalCoverage": "2018-06-19/2021-02-04",
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "submitted_on",
+      "description": "Date when the record was submitted (day/month/year) between June 2018 and February 2021"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "latitude",
+      "description": "Latitude of the waste site in decimal degrees rounded to two decimal places (about one kilometre) to protect household locations"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "longitude",
+      "description": "Longitude of the waste site in decimal degrees rounded to two decimal places (about one kilometre) to protect household locations"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "waste_active",
+      "description": "Indicates if the waste disposal site is currently active"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "type_of_wastesite",
+      "description": "Type or category of the waste site cemetery municipal commercial industrial sludge"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "site_open_year",
+      "description": "Year the site was opened"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "site_managed_local",
+      "description": "Shows if the site is managed by local government"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "site_close_year",
+      "description": "Year the site was closed"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "site_years_open",
+      "description": "Total number of years the site was operational"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "waste_state",
+      "description": "Physical state of the waste solid or liquid"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "waste_category",
+      "description": "Category that best describes the type of waste"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "pollution_evidence",
+      "description": "Indicates if there is evidence of pollution at or near the site"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "solidwaste_source",
+      "description": "Source or origin of the solid waste"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "municipal_pop_served",
+      "description": "Population served by the municipal waste site"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "municipal_ops_type",
+      "description": "Type of operations conducted at municipal waste site"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "municipal_ops_other",
+      "description": "Other specified type of municipal waste operations"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "commercial_ops_type",
+      "description": "Type of operations conducted at commercial waste site"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "industrial_ops_type",
+      "description": "Type of operations conducted at industrial waste site"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "sludge_source",
+      "description": "Main source of sludge or mixed waste"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "sludge_source_other",
+      "description": "Other specified source of sludge or mixed waste"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "sludge_ops_type",
+      "description": "Type of operations conducted at sludge or mixed waste site"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "sludge_ops_other",
+      "description": "Other specified type of sludge or mixed waste operations"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "drinking_treatment",
+      "description": "Indicates if the site treats drinking water"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "drinking_sludge_local",
+      "description": "Shows if drinking water sludge is disposed of locally"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "waste_water_treatment",
+      "description": "Indicates if the site treats waste water"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "waste_water_board_mgmt",
+      "description": "Shows if a Water Board manages the waste water treatment plant"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "waste_water_manager",
+      "description": "Entity responsible for managing the waste water treatment plant"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "waste_water_sludge_local",
+      "description": "Shows if waste water sludge is disposed of locally"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "waste_water_category",
+      "description": "Category that best describes the waste water"
+    }
+  ],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "wastedata.csv",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://raw.githubusercontent.com/openwashdata/wastedata/v1.0.1/inst/extdata/wastedata.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "wastedata.xlsx",
+      "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "contentUrl": "https://raw.githubusercontent.com/openwashdata/wastedata/v1.0.1/inst/extdata/wastedata.xlsx"
+    }
+  ]
+}

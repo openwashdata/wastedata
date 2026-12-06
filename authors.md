@@ -66,13 +66,13 @@
 Source:
 [`DESCRIPTION`](https://github.com/openwashdata/wastedata/blob/main/DESCRIPTION)
 
-Mhango E (2026). *wastedata: Waste Site Survey Data (2017 - 2018)*. R
-package version 0.0.0.9000, <https://github.com/openwashdata/wastedata>.
+Mhango E (2026). *wastedata: Waste Site Survey Data (2018 - 2021)*. R
+package version 1.0.1, <https://github.com/openwashdata/wastedata>.
 
     @Manual{,
-      title = {wastedata: Waste Site Survey Data (2017 - 2018)},
+      title = {wastedata: Waste Site Survey Data (2018 - 2021)},
       author = {Emmanuel Mhango},
       year = {2026},
-      note = {R package version 0.0.0.9000},
+      note = {R package version 1.0.1},
       url = {https://github.com/openwashdata/wastedata},
     }
