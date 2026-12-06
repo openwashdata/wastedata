@@ -189,9 +189,9 @@ df_clean <- wastedata %>%
       tolower(waste_category) %in% c("not known", "unknown") ~ "Unknown",
       TRUE ~ waste_category
     )
-  ) %>%
-  # Ensure no duplicate site entries per category/state combination
-  distinct(submitted_on, latitude, longitude, waste_category_clean, waste_state_grouped)
+  )
+# Every row is one site. Rows are not reduced to distinct coordinates, because
+# the rounded coordinates are shared by several sites.
 
 # Step 2: Aggregate counts for each category-state combination
 waste_counts <- df_clean %>%
