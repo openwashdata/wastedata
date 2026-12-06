@@ -27,6 +27,17 @@ data_in <- readr::read_csv("data-raw/wfp waste survey.csv")
 data_in <- data_in %>%
   filter(!is.na(latitude))
 
+# Protect household locations ---------------------------------------------------
+# Most sites are household rubbish pits, so a precise point locates a home.
+# Coordinates are rounded to two decimal places (about one kilometre) for all
+# sites. The raw file in this repository is the reduced one: it already holds
+# the rounded coordinates, and the file with full precision is not published.
+data_in <- data_in %>%
+  mutate(
+    latitude = round(latitude, 2),
+    longitude = round(longitude, 2)
+  )
+
 
 # Function to check for non-UTF-8 characters in character columns
 check_utf8 <- function(df) {

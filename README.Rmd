@@ -22,12 +22,14 @@ knitr::opts_chunk$set(
 )
 ```
 
-# Waste Site and Cemetery Survey Data (2017-2018) <a href="https://openwashdata.org"><img src="man/figures/logo.png" align="right" width="120" alt="openwashdata" /></a>
+# Waste Site and Cemetery Survey Data (2018-2021) <a href="https://openwashdata.org"><img src="man/figures/logo.png" align="right" width="120" alt="openwashdata" /></a>
 
 <!-- badges: start -->
 
 [![License: CC BY
 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+
+[![DOI](https://zenodo.org/badge/1048303944.svg)](https://zenodo.org/badge/latestdoi/1048303944)
 
 <!-- badges: end -->
 
@@ -46,6 +48,12 @@ pollution, sources of waste, and the population served by municipal
 facilities. Additional entries document the types of operations at
 municipal, commercial, industrial, and sludge waste sites, along with
 practices related to drinking water and waste water treatment.
+
+Records were submitted between June 2018 and February 2021. Most sites
+are household rubbish pits. To protect household locations, the
+coordinates of all sites are rounded to two decimal places (about one
+kilometre). The raw file in this repository holds the rounded
+coordinates too.
 
 This dataset supports evidence-based decision-making in waste
 management, environmental monitoring, and public health interventions.
@@ -238,7 +246,7 @@ ggplot(status_data, aes(x = "", y = count, fill = waste_active)) +
 ## License
 
 Data are available as
-[CC-BY](https://github.com/openwashdata/%7B%7B%7Bpackagename%7D%7D%7D/blob/main/LICENSE.md).
+[CC-BY](https://github.com/openwashdata/wastedata/blob/main/LICENSE.md).
 
 ## Citation
 

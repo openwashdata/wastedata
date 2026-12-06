@@ -1,7 +1,7 @@
 directory,file_name,variable_name,variable_type,description
-data/,wastedata.rda,submitted_on,character,Date when the record was submitted
-data/,wastedata.rda,latitude,numeric,Latitude coordinates of the waste site
-data/,wastedata.rda,longitude,numeric,Longitude coordinates of the waste site
+data/,wastedata.rda,submitted_on,character,Date when the record was submitted (day/month/year) between June 2018 and February 2021
+data/,wastedata.rda,latitude,numeric,Latitude of the waste site in decimal degrees rounded to two decimal places (about one kilometre) to protect household locations
+data/,wastedata.rda,longitude,numeric,Longitude of the waste site in decimal degrees rounded to two decimal places (about one kilometre) to protect household locations
 data/,wastedata.rda,waste_active,character,Indicates if the waste disposal site is currently active
 data/,wastedata.rda,type_of_wastesite,character,Type or category of the waste site cemetery municipal commercial industrial sludge
 data/,wastedata.rda,site_open_year,character,Year the site was opened
